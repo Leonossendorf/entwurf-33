@@ -1,5 +1,5 @@
 // Startseiten: Kopfzeile, Karte, Jobs, Kontaktformular. Dazu das Verhalten des jeweiligen Hero-Entwurfs (A, B oder C).
-import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261126095339';
+import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261209092559';
 
 start();
 const hero = document.body.dataset.hero, nav = $('#nav'), top = $('#start');
