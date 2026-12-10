@@ -3,6 +3,6 @@ frooters-becher.html
 frooters-theke.html
 *.py
 !tools/*.py
+!alt/tools/*.py
 tools/karte-roh.json
-!neu/tools/*.py
-neu/tools/karte-roh.json
+alt/tools/karte-roh.json
