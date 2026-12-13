@@ -23,10 +23,10 @@ body[data-hero="b"] .nav{--navc:var(--ink)}
 .hb-hint{display:flex;align-items:center;gap:12px;padding:2px 4px 10px;font-size:13px}
 .hb-hint span{letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.55;font-size:11.5px}
 .hb-hint b{font:700 15px "Bric"}
-.hb-hint i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gruen);color:var(--ink);font-size:13px;animation:hbNick 2.4s ease-in-out 3}
+.hb-hint i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-size:13px;animation:hbNick 2.4s ease-in-out 3}
 @keyframes hbNick{50%{transform:translateY(3px)}}
 .hb-bar{display:grid;grid-template-columns:repeat(4,1fr) .62fr;gap:10px;align-items:stretch}
-.hb-tab{position:relative;min-width:0;height:clamp(84px,11.5vh,116px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px clamp(12px,2vw,30px);border-radius:16px;background:var(--salbei-hell);box-shadow:inset 0 0 0 1.5px rgba(35,31,32,.1);text-decoration:none;color:var(--ink);cursor:pointer;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
+.hb-tab{position:relative;min-width:0;height:clamp(84px,11.5vh,116px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px clamp(12px,2vw,30px);border-radius:16px;background:var(--grau);box-shadow:inset 0 0 0 1.5px rgba(35,31,32,.1);text-decoration:none;color:var(--ink);cursor:pointer;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
 .hb-l{display:flex;align-items:center;justify-content:center;height:clamp(28px,4.4vh,46px);width:100%;min-width:0}
 .hb-tab img{height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .5s var(--ease)}
 .hb-tab img.inv{filter:invert(1)}
@@ -38,7 +38,7 @@ body[data-hero="b"] .nav{--navc:var(--ink)}
 /* kleiner Pfeil nach oben: zeigt, dass das große Bild zu dieser Karte gehört */
 .hb-tab:after{content:"";position:absolute;left:50%;top:-8px;width:14px;height:14px;background:#fff;border-left:2.5px solid var(--ink);border-top:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg) scale(0);transition:transform .35s var(--ease)}
 .hb-tab.on:after{transform:translateX(-50%) rotate(45deg) scale(1)}
-.hb-tab.soon{cursor:default;align-items:flex-start;gap:3px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(35,31,32,.08);color:#8b8f78}
+.hb-tab.soon{cursor:default;align-items:flex-start;gap:3px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(35,31,32,.08);color:#9a9a96}
 .hb-tab.soon:hover{transform:none}
 .hb-tab.soon b{font:700 clamp(20px,1.8vw,28px)/1 "Bric";letter-spacing:-.03em}
 .hb-tab.soon small{white-space:normal;font-weight:400;opacity:1}

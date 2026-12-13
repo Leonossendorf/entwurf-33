@@ -1,5 +1,5 @@
 // Startseite: Kopfzeile, Fashion · Food · Fun, Karte, Jobs, Kontaktformular und das Schaufenster oben (Logo wählen, Bild wechselt).
-import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261213074229';
+import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261213083341';
 
 start();
 const hero = document.body.dataset.hero, nav = $('#nav'), top = $('#start');
@@ -17,6 +17,16 @@ if (st) {
   addEventListener('resize', () => { goo(); ffSet(); });
   addEventListener('scroll', () => { if (!ffT) ffT = requestAnimationFrame(ffSet); }, { passive: true });
   goo(); ffSet();
+}
+
+// Drei Farbkonzepte zum Vergleichen: Schalter unten rechts, Wahl bleibt gemerkt, ?farbe=b öffnet direkt ein Konzept
+{
+  const alle = ['a', 'b', 'c'], knoepfe = $$('.farben button');
+  const merk = { get: () => { try { return localStorage.getItem('gmFarbe'); } catch (e) { return null; } }, set: v => { try { localStorage.setItem('gmFarbe', v); } catch (e) {} } };
+  const wunsch = new URLSearchParams(location.search).get('farbe');
+  const setz = v => { document.body.dataset.farbe = v; merk.set(v); for (const k of knoepfe) { const an = k.dataset.f === v; k.classList.toggle('on', an); k.setAttribute('aria-pressed', an); } };
+  for (const k of knoepfe) k.addEventListener('click', () => setz(k.dataset.f));
+  setz(alle.includes(wunsch) ? wunsch : alle.includes(merk.get()) ? merk.get() : 'a');
 }
 
 // Karte: Orte nach Breiten- und Längengrad setzen (gleicher Ausschnitt wie tools/karte.py)
