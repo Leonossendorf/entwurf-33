@@ -1,37 +1,22 @@
-// Startseiten: Kopfzeile, Karte, Jobs, Kontaktformular. Dazu das Verhalten des jeweiligen Hero-Entwurfs (A, B oder C).
-import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261210195019';
+// Startseite: Kopfzeile, Fashion · Food · Fun, Karte, Jobs, Kontaktformular und das Schaufenster oben (Logo wählen, Bild wechselt).
+import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261213073514';
 
 start();
 const hero = document.body.dataset.hero, nav = $('#nav'), top = $('#start');
 
-// Fashion · Food · Fun: Fortschritt nur durch Scrollen, nie von selbst
-// Drei Entwürfe (A, B, C) zum Vergleichen: Schalter unten rechts, Auswahl bleibt gemerkt, ?dach=b in der Adresse öffnet direkt einen Entwurf
-const ff = $('#dach');
-if (ff) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, alle = ['a', 'b', 'c'], knoepfe = $$('.varianten button');
-  const merk = { get: () => { try { return localStorage.getItem('gmDach'); } catch (e) { return null; } }, set: v => { try { localStorage.setItem('gmDach', v); } catch (e) {} } };
-  const wunsch = new URLSearchParams(location.search).get('dach');
-  let dach = alle.includes(wunsch) ? wunsch : alle.includes(merk.get()) ? merk.get() : 'a', ffT = 0;
+// Fashion · Food · Fun: die drei Tropfen fließen nur durch Scrollen zusammen, nie von selbst
+const ff = $('#dach'), st = ff && $('[data-ffp]', ff);
+if (st) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let ffT = 0;
   const ffSet = () => {
-    ffT = 0; const st = $(`.dv-${dach} [data-ffp]`); if (!st) return;
-    const h = innerHeight; let p = 1;
-    if (!still) {
-      if ('pin' in st.dataset) { const w = st.parentElement.getBoundingClientRect(), oben = parseFloat(getComputedStyle(st).top) || 0; p = clamp((oben + h * .22 - w.top) / (h * .22 + w.height - st.offsetHeight)); }
-      else { const r = st.getBoundingClientRect(); p = clamp((h * +st.dataset.o - (r.top + r.height * +st.dataset.a)) / (h * +st.dataset.b)); }
-    }
+    ffT = 0; let p = 1;
+    if (!still) { const r = st.getBoundingClientRect(); p = clamp((innerHeight * +st.dataset.o - (r.top + r.height * +st.dataset.a)) / (innerHeight * +st.dataset.b)); }
     ff.style.setProperty('--p', p.toFixed(3));
   };
-  const wahl = (v, hin) => {
-    dach = v; document.body.dataset.dach = v; merk.set(v);
-    for (const k of knoepfe) { const an = k.dataset.v === v; k.classList.toggle('on', an); k.setAttribute('aria-pressed', an); }
-    if (lenis) lenis.resize(); goo(); ffSet();
-    if (hin) scrollToY(ff.getBoundingClientRect().top + scrollY - 40);
-  };
   const goo = () => { const d = $('.fb-d'), f = $('#ffGoo feGaussianBlur'); if (d && f && d.offsetWidth) f.setAttribute('stdDeviation', (d.offsetWidth * .048).toFixed(1)); };
-  addEventListener('resize', goo);
-  for (const k of knoepfe) k.addEventListener('click', () => wahl(k.dataset.v, true));
+  addEventListener('resize', () => { goo(); ffSet(); });
   addEventListener('scroll', () => { if (!ffT) ffT = requestAnimationFrame(ffSet); }, { passive: true });
-  addEventListener('resize', ffSet); wahl(dach, false);
+  goo(); ffSet();
 }
 
 // Karte: Orte nach Breiten- und Längengrad setzen (gleicher Ausschnitt wie tools/karte.py)
@@ -58,16 +43,6 @@ form.addEventListener('submit', e => {
   e.preventDefault(); form.classList.add('done');
   note.textContent = 'Danke! Im Entwurf wird noch nichts verschickt. Später landet deine Nachricht bei info@frooters.eu.';
 });
-
-// Entwurf A: Der Lichtschein im Giebel folgt der Maus über den Räumen
-if (hero === 'a') {
-  const ha = $('.ha');
-  for (const r of $$('.ha-room:not(.soon)')) {
-    r.addEventListener('pointermove', e => { ha.style.setProperty('--gx', (e.clientX / innerWidth * 100).toFixed(1) + '%'); }, { passive: true });
-    r.addEventListener('pointerenter', () => { ha.style.setProperty('--gc', getComputedStyle(r).getPropertyValue('--c')); ha.classList.add('hov'); });
-    r.addEventListener('pointerleave', () => ha.classList.remove('hov'));
-  }
-}
 
 // Entwurf B: Logo wählen, das große Bild wechselt
 if (hero === 'b') {

@@ -131,6 +131,7 @@ h1,h2,h3{font-weight:300;letter-spacing:-.045em}
 .hero .wh-btns{margin-top:26px}
 .hero .btn.light{background:#faf6f4;color:#2b1f21}
 .hero .btn.ghost{color:#fff8f6}
+.hero .btn.ig{width:54px;height:54px;padding:0;justify-content:center;flex:none}
 .gate{--acc:#8e6b6d}
 .gate h2{font-weight:300}
 .story .tisch{background:#faf6f4}
