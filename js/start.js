@@ -1,5 +1,5 @@
 // Startseite: Kopfzeile, Fashion · Food · Fun, Karte, Jobs, Kontaktformular und das Schaufenster oben (Logo wählen, Bild wechselt).
-import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261213073514';
+import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261213074229';
 
 start();
 const hero = document.body.dataset.hero, nav = $('#nav'), top = $('#start');

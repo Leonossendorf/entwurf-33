@@ -73,13 +73,13 @@ staat = geo('staat'); sid = {w['id'] for w in staat}
 land = [w for w in geo('land') if w['id'] not in sid]
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="{WIDTH}" height="{HEIGHT}" fill="#fbfef6"/>
-<path d="{pfad(land, 1.2)}" stroke="#c9d8b8" stroke-width="1.4" stroke-dasharray="2 7"/>
-<path d="{pfad(staat, 1.0)}" stroke="#9fb48d" stroke-width="1.8" stroke-dasharray="9 6 2 6"/>
-<path d="{pfad(kanal, 0.9, 6)}" stroke="#bfe0f3" stroke-width="1.6"/>
-<path d="{pfad(klein, 0.8, 4)}" stroke="#a5d3ee" stroke-width="2.4"/>
-<path d="{pfad(gross, 0.8, 4)}" stroke="#8fc8ea" stroke-width="5"/>
-<path d="{pfad(auto, 1.1, 5)}" stroke="#f1d795" stroke-width="2.2"/>
+<rect width="{WIDTH}" height="{HEIGHT}" fill="#fdfdfb"/>
+<path d="{pfad(land, 1.2)}" stroke="#dcdfd0" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="{pfad(staat, 1.0)}" stroke="#a3aa83" stroke-width="1.8" stroke-dasharray="9 6 2 6"/>
+<path d="{pfad(kanal, 0.9, 6)}" stroke="#d0d4c0" stroke-width="1.6"/>
+<path d="{pfad(klein, 0.8, 4)}" stroke="#bfc4a8" stroke-width="2.4"/>
+<path d="{pfad(gross, 0.8, 4)}" stroke="#a9af8b" stroke-width="5"/>
+<path d="{pfad(auto, 1.1, 5)}" stroke="#e9eae3" stroke-width="2.2"/>
 </svg>'''
 (root / 'assets' / 'img' / 'karte.svg').write_text(svg, encoding='utf-8')
 print('karte.svg', len(svg) // 1024, 'KB', WIDTH, 'x', HEIGHT, '| Autobahn', len(auto), 'Fluss', len(fluss), 'Kanal', len(kanal), 'Staat', len(staat), 'Land', len(land))
