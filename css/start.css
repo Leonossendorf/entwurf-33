@@ -3,13 +3,8 @@
    Große Flächen bleiben weiß oder sehr helles 5783, kräftige Farbe gibt es nur klein: Knöpfe, aktiver Ort, die drei Tropfen. Schwarz nur als Schrift, nie als Fläche. */
 body{--ink:#231f20;--gruen:#7ac142;--rot:#d31145;--grau:#f4f4f3;--linie:#c9c9c6;--bg:#fff;--fg:var(--ink)}
 /* Grün und Rot genau wie im Logo (RGB-Werte aus Frooters_Logo.pdf), damit Kreise und Logo gleich aussehen.
-   Drei Farbkonzepte für die Tropfen, umschaltbar unten rechts (body[data-farbe]):
-   A ruhig: drei helle graue Tropfen, erst beim Zusammenfließen Frooters-Grün.
-   B drei Logofarben: Rot, Grün, Schwarz wie Herz, Blatt und Schrift im Logo, zusammen Grün.
-   C ein Rot: alle drei im Rot des Herzens, zusammen ebenfalls Rot. */
-body,body[data-farbe="a"]{--c1:#efefed;--c2:#efefed;--c3:#efefed;--t1:var(--ink);--t2:var(--ink);--t3:var(--ink);--cz:var(--gruen);--tz:var(--ink);--b1:var(--ink);--b2:var(--ink);--b3:var(--ink)}
-body[data-farbe="b"]{--c1:var(--rot);--c2:var(--gruen);--c3:var(--ink);--t1:#fff;--t2:var(--ink);--t3:#fff;--cz:var(--gruen);--tz:var(--ink);--b1:var(--rot);--b2:var(--gruen);--b3:var(--ink)}
-body[data-farbe="c"]{--c1:var(--rot);--c2:var(--rot);--c3:var(--rot);--t1:#fff;--t2:#fff;--t3:#fff;--cz:var(--rot);--tz:#fff;--b1:var(--rot);--b2:var(--rot);--b3:var(--rot)}
+   Farbkonzept B (gewählt 13.12.2026): die drei Tropfen in Rot, Grün und Schwarz wie Herz, Blatt und Schrift im Logo, zusammen werden sie Grün. */
+body{--c1:var(--rot);--c2:var(--gruen);--c3:var(--ink);--t1:#fff;--t2:var(--ink);--t3:#fff;--cz:var(--gruen);--tz:var(--ink);--b1:var(--rot);--b2:var(--gruen);--b3:var(--ink)}
 .btn{background:var(--cz);color:var(--tz)}
 h2{font-size:clamp(40px,5vw,92px)}
 
@@ -25,7 +20,7 @@ h2{font-size:clamp(40px,5vw,92px)}
 .nav nav a{transition:opacity .2s}.nav nav a:hover{opacity:.6}
 .pill{box-shadow:inset 0 0 0 1.5px currentColor;padding:8px 16px;border-radius:99px}
 
-/* Fashion · Food · Fun: drei Tropfen fließen beim Scrollen zu einem zusammen (weicher Filter + harte Kante = flüssige Brücken) und nehmen dabei eine gemeinsame Farbe an (Farbkonzept A, B oder C). */
+/* Fashion · Food · Fun: drei Tropfen fließen beim Scrollen zu einem zusammen (weicher Filter + harte Kante = flüssige Brücken) und werden dabei gemeinsam Frooters-Grün. */
 .dach.ff{display:block;--p:0}
 .ff-body{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
 .ff-lead{font:600 clamp(22px,1.9vw,30px)/1.32 "Bric";letter-spacing:-.015em;max-width:620px}
@@ -169,9 +164,3 @@ h2{font-size:clamp(40px,5vw,92px)}
 /* Fußzeile schlicht weiß mit feiner Linie */
 .foot{background:#fff;color:#6b6b68;border-top:1px solid #e4e4e1}.foot a{color:var(--ink)}
 
-/* Umschalter für die drei Farbkonzepte (nur zum Vergleichen, fliegt nach der Wahl raus) */
-.farben{position:fixed;right:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 14px;border-radius:99px;background:rgba(35,31,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-.farben span{margin-right:6px;opacity:.75}
-.farben button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 15px "Bric";transition:background .2s}
-.farben button:hover{background:rgba(255,255,255,.18)}
-.farben button.on{background:#fff;color:var(--ink)}
