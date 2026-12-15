@@ -75,11 +75,11 @@ def karte(bild, alt, name, klein, titel, text):
     return f'<button class="pc" aria-expanded="false"><img src="assets/img/frooters/{bild}" alt="{alt}" width="720" height="1280" loading="lazy" decoding="async"><span class="pc-name"><i>+</i>{name}</span><span class="pc-more"><small>{klein}</small><b>{titel}</b><span>{text}</span></span></button>'
 
 # ---------------------------------------------------------------- Produkte
-produkte = KOPF.replace('%TITEL%', 'Frooters · Produkte').replace('%BESCHR%', 'Frozen Yogurt, Waffeln, Smoothies, Säfte und Superfoods bei Frooters.') + hero(
+produkte = KOPF.replace('%TITEL%', 'Frooters · Produkte').replace('%BESCHR%', 'Frozen Yogurt, Smoothies, Säfte und Superfoods bei Frooters, dazu Waffeln.') + hero(
     'Produkte', 'Du hast die Wahl.<br>Du hast die Fantasie.',
     'Bei Frooters dreht sich alles um Obst: Frozen Yogurt, Smoothies, frisch gepresste Säfte und Obstsalate. Dazu Waffeln, Quark und Kaffee. Fruchtig frische Snacks für zwischendurch.',
     'smoothies-breit.webp', 'Smoothies in vielen Farben neben frischem Obst',
-    '<a class="btn light" href="#froyo">Frozen Yogurt ↓</a><a class="btn ghost" href="#waffeln">Waffeln</a><a class="btn ghost" href="#smoothies">Smoothies</a><a class="btn ghost" href="#superfoods">Superfoods</a>') + wegweiser('frooters-produkte.html') + '''
+    '<a class="btn light" href="#froyo">Frozen Yogurt ↓</a><a class="btn ghost" href="#smoothies">Smoothies</a><a class="btn ghost" href="#superfoods">Superfoods</a><a class="btn ghost" href="#waffeln">Waffeln</a>') + wegweiser('frooters-produkte.html') + '''
   <section class="ws" id="froyo">
     <div class="wsplit oben">
       <div class="ft">
@@ -99,7 +99,41 @@ produkte = KOPF.replace('%TITEL%', 'Frooters · Produkte').replace('%BESCHR%', '
     </div>
   </section>
 
-  <section class="ws hell" id="waffeln">
+  <section class="ws hell" id="smoothies">
+    <div class="wsplit oben">
+      <figure class="hoch reveal"><img src="assets/img/frooters/theke/smoothie_gruen.webp" alt="Grüne Smoothies mit Spinat, Apfel und Gurke" width="720" height="1280" loading="lazy" decoding="async"></figure>
+      <div class="ft">
+        <p class="kicker reveal">Smoothies &amp; Säfte</p>
+        <h2 class="split"><span class="line">Frisch gemixt.</span><span class="line">Frisch gepresst.</span></h2>
+        <p class="gross reveal" style="margin-top:26px">Smoothies aus ganzen Früchten, Säfte direkt aus der Presse. Die Farbe kommt nur vom Obst.</p>
+        <h3 class="reveal">Der Grüne</h3>
+        <p class="reveal">„Ist das Kiwi?“ Das hören wir an der Theke am häufigsten. Nein: Das ist unser grüner Smoothie mit Spinat, Gurke und Avocado. Spinat im Saft? Ja. Wer einmal probiert, bleibt meistens dabei.</p>
+        <p class="reveal">Gemüse, Frucht und Saft werden fein püriert und nicht erhitzt. Eine leckere Lösung für Tage, an denen Obst und Gemüse sonst zu kurz kommen.</p>
+        <p class="tipp reveal">Unser Sommertipp: Avocado, Gurke, Mango, Minze und Apfel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws" id="superfoods">
+    <div class="wsplit oben">
+      <div class="ft">
+        <p class="kicker reveal">Superfoods</p>
+        <h2 class="split"><span class="line">Kleine Extras</span><span class="line">für deinen Becher.</span></h2>
+        <p class="gross reveal" style="margin-top:26px">Superfoods ist ein moderner Name für natürliche Lebensmittel, in denen besonders viel steckt.</p>
+        <p class="reveal">Mit industriell hergestellten Nahrungsergänzungsmitteln hat das nichts zu tun. Bei uns kommen sie in den Smoothie, in den Quark oder auf den Obstsalat.</p>
+        <ul class="wlist reveal">
+          <li><b>Avocado</b>Cremig, mild und im Moment wohl das beliebteste Superfood.</li>
+          <li><b>Chia-Samen</b>Winzig, aber voller Ballaststoffe. Gibt es auf Wunsch zu jedem Smoothie.</li>
+          <li><b>Goji-Beeren</b>Die getrocknete Beere aus Asien. Passt in den Smoothie, zum Obstsalat oder in den Quarkbecher.</li>
+          <li><b>Rote Bete</b>Ein Superfood von hier. Man muss nicht weit reisen, um eins zu finden.</li>
+          <li><b>Ingwer</b>Scharf und frisch. Gibt es zu jedem Smoothie und jedem frisch gepressten Saft.</li>
+        </ul>
+      </div>
+      <figure class="hoch reveal"><img src="assets/img/frooters/theke/goji_chia.webp" alt="Goji-Beeren und Chia-Samen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="ws creme" id="waffeln">
     <div class="ft">
       <p class="kicker reveal">Waffeln</p>
       <h2 class="split"><span class="line">Warm, knusprig,</span><span class="line">wie bei Oma.</span></h2>
@@ -121,40 +155,6 @@ produkte = KOPF.replace('%TITEL%', 'Frooters · Produkte').replace('%BESCHR%', '
         <h3>Dazu etwas Warmes</h3>
         <p>Kaffeespezialitäten, Tee und Kakao. Unsere warmen Getränke bereiten wir mit laktosefreier Milch zu. An kalten Tagen gibt es außerdem warmen Milchreis mit Kirschen oder Zimtzucker.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="ws" id="smoothies">
-    <div class="wsplit oben">
-      <figure class="hoch reveal"><img src="assets/img/frooters/theke/smoothie_gruen.webp" alt="Grüne Smoothies mit Spinat, Apfel und Gurke" width="720" height="1280" loading="lazy" decoding="async"></figure>
-      <div class="ft">
-        <p class="kicker reveal">Smoothies &amp; Säfte</p>
-        <h2 class="split"><span class="line">Frisch gemixt.</span><span class="line">Frisch gepresst.</span></h2>
-        <p class="gross reveal" style="margin-top:26px">Smoothies aus ganzen Früchten, Säfte direkt aus der Presse. Die Farbe kommt nur vom Obst.</p>
-        <h3 class="reveal">Der Grüne</h3>
-        <p class="reveal">„Ist das Kiwi?“ Das hören wir an der Theke am häufigsten. Nein: Das ist unser grüner Smoothie mit Spinat, Gurke und Avocado. Spinat im Saft? Ja. Wer einmal probiert, bleibt meistens dabei.</p>
-        <p class="reveal">Gemüse, Frucht und Saft werden fein püriert und nicht erhitzt. Eine leckere Lösung für Tage, an denen Obst und Gemüse sonst zu kurz kommen.</p>
-        <p class="tipp reveal">Unser Sommertipp: Avocado, Gurke, Mango, Minze und Apfel.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ws creme" id="superfoods">
-    <div class="wsplit oben">
-      <div class="ft">
-        <p class="kicker reveal">Superfoods</p>
-        <h2 class="split"><span class="line">Kleine Extras</span><span class="line">für deinen Becher.</span></h2>
-        <p class="gross reveal" style="margin-top:26px">Superfoods ist ein moderner Name für natürliche Lebensmittel, in denen besonders viel steckt.</p>
-        <p class="reveal">Mit industriell hergestellten Nahrungsergänzungsmitteln hat das nichts zu tun. Bei uns kommen sie in den Smoothie, in den Quark oder auf den Obstsalat.</p>
-        <ul class="wlist reveal">
-          <li><b>Avocado</b>Cremig, mild und im Moment wohl das beliebteste Superfood.</li>
-          <li><b>Chia-Samen</b>Winzig, aber voller Ballaststoffe. Gibt es auf Wunsch zu jedem Smoothie.</li>
-          <li><b>Goji-Beeren</b>Die getrocknete Beere aus Asien. Passt in den Smoothie, zum Obstsalat oder in den Quarkbecher.</li>
-          <li><b>Rote Bete</b>Ein Superfood von hier. Man muss nicht weit reisen, um eins zu finden.</li>
-          <li><b>Ingwer</b>Scharf und frisch. Gibt es zu jedem Smoothie und jedem frisch gepressten Saft.</li>
-        </ul>
-      </div>
-      <figure class="hoch reveal"><img src="assets/img/frooters/theke/goji_chia.webp" alt="Goji-Beeren und Chia-Samen" width="720" height="1280" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
