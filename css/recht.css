@@ -1,0 +1,18 @@
+/* Impressum und Datenschutz: ruhige Textseite im Stil der Startseite */
+body{--bg:#fff;--fg:#231f20}
+.rbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--pad);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e4e4e1}
+.rback{display:inline-flex;align-items:center;gap:10px;font:700 17px "Bric",sans-serif;letter-spacing:-.01em;text-decoration:none}
+.rback i{font-style:normal}
+.rbar nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+.rbar nav a{text-decoration:none;opacity:.75}
+.rbar nav a:hover{opacity:1}
+.recht{max-width:760px;margin:0 auto;padding:clamp(56px,9vw,120px) var(--pad) clamp(70px,10vw,140px)}
+.recht h1{font-size:clamp(44px,7vw,88px);margin-bottom:clamp(34px,5vw,60px)}
+.recht h2{font-size:clamp(21px,2.2vw,26px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.recht section{padding:26px 0;border-top:1px solid #e4e4e1}
+.recht p+p{margin-top:12px}
+.recht ul{padding-left:20px}
+.recht li+li{margin-top:6px}
+.recht a{text-decoration-thickness:1px;text-underline-offset:3px}
+.recht .stand{font-size:14px;opacity:.65;margin-bottom:18px}
+@media (max-width:700px){.rbar nav{display:none}}

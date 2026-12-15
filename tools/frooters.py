@@ -16,10 +16,9 @@ KOPF = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#131313">
-<title>%TITEL% (inoffizieller Entwurf)</title>
-<meta name="description" content="Inoffizieller Entwurf: %BESCHR%">
+<title>%TITEL%</title>
+<meta name="description" content="%BESCHR%">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,10 +38,9 @@ KOPF = '''<!DOCTYPE html>
 FUSS = '''</main>
 
 <footer class="foot">
-  <p><b>Inoffizieller Entwurf</b> von Leon Oßendorf für die Genussmanufaktur GmbH &amp; Co. KG. Nicht öffentlich, nicht von Suchmaschinen erfasst.</p>
-  <p>Texte, Fotos und Logo: Frooters. <a href="https://www.frooters.de/impressum/" target="_blank" rel="noopener">Impressum der Genussmanufaktur</a></p>
+  <p>© 2026 Genussmanufaktur GmbH &amp; Co. KG · Dachsweg 19, 48607 Ochtrup · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  <p>Texte, Fotos und Logo: Frooters.</p>
 </footer>
-<div class="flag">Inoffizieller Entwurf · nicht öffentlich</div>
 <script type="module" src="js/welt.js"></script>
 </body>
 </html>

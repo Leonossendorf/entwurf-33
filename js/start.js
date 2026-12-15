@@ -1,5 +1,5 @@
 // Startseite: Kopfzeile, Fashion · Food · Fun, Karte, Jobs, Kontaktformular und das Schaufenster oben (Logo wählen, Bild wechselt).
-import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261215160303';
+import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261215162543';
 
 start();
 const hero = document.body.dataset.hero, nav = $('#nav'), top = $('#start');
@@ -40,11 +40,17 @@ const jobFelder = () => { for (const el of $$('.only-job', form)) el.hidden = th
 thema.addEventListener('change', jobFelder);
 for (const a of $$('a[data-job]')) a.addEventListener('click', () => { thema.value = 'Bewerbung'; stelle.value = a.dataset.job; jobFelder(); });
 form.addEventListener('submit', e => {
-  e.preventDefault(); form.classList.add('done');
-  note.textContent = 'Danke! Im Entwurf wird noch nichts verschickt. Später landet deine Nachricht bei info@frooters.eu.';
+  e.preventDefault();
+  const d = new FormData(form), bew = thema.value === 'Bewerbung', stelleText = (d.get('stelle') || '').trim();
+  const an = bew ? 'bewerbungen@frooters.eu' : 'info@frooters.eu';
+  const betreff = bew ? 'Bewerbung' + (stelleText ? ': ' + stelleText : '') : thema.value + ' (Website)';
+  const text = d.get('msg') + '\n\n' + d.get('name') + '\n' + d.get('mail');
+  location.href = 'mailto:' + an + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
+  note.textContent = bew ? 'Dein E-Mail-Programm öffnet sich mit der fertigen Bewerbung an ' + an + '. Häng dort deinen Lebenslauf an und tippe auf Senden.'
+                         : 'Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht an ' + an + '. Tippe dort nur noch auf Senden.';
 });
 
-// Entwurf B: Logo wählen, das große Bild wechselt
+// Logo wählen, das große Bild wechselt
 if (hero === 'b') {
   const tabs = $$('.hb-tab[data-w]'), slides = $$('.hb-slide'), sub = $('#hbSub'), go = $('#hbGo');
   let cur = 'frooters', timer = 0;
