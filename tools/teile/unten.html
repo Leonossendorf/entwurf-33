@@ -141,8 +141,10 @@
       <label class="only-job" hidden>Für welche Stelle?<input name="stelle" id="fStelle" placeholder="z. B. Barista im Café nyd"></label>
       <div class="row"><label>Dein Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="mail" type="email" required autocomplete="email"></label></div>
       <label>Deine Nachricht<textarea name="msg" rows="5" required></textarea></label>
-      <button class="btn" type="submit">Weiter zur E-Mail</button>
-      <p class="note" id="fNote" role="status">Beim Absenden öffnet sich dein E-Mail-Programm mit der fertigen Nachricht an info@frooters.eu, Bewerbungen gehen an bewerbungen@frooters.eu. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+      <label class="only-job file" hidden>Lebenslauf und Unterlagen (PDF, JPG oder PNG, zusammen bis 25 MB, freiwillig)<input name="unterlagen" type="file" multiple accept="application/pdf,image/jpeg,image/png"></label>
+      <label class="hp" aria-hidden="true">Firma<input name="firma" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit" id="fSend">Nachricht senden</button>
+      <p class="note" id="fNote" role="status">Deine Nachricht geht direkt an info@frooters.eu, Bewerbungen an bewerbungen@frooters.eu. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
     </form>
   </section>
 </main>

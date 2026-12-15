@@ -1,5 +1,5 @@
 // Genusswelten: die normale Seite. Produktkarten klappen auf, die Scroll-Geschichte lädt erst auf Wunsch.
-import { $$, start, run, gate } from './common.js?v=20261215162543';
+import { $$, start, run, gate } from './common.js?v=20261215163338';
 
 start();
 
@@ -12,9 +12,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
 
 // Genusswelt entdecken: Die Geschichte wird erst geladen, wenn man sie startet
 const STORY = {
-  acai: () => import('./acai.js?v=20261215162543'),
-  bowl: () => import('./bowl.js?v=20261215162543'),
-  nyd: () => import('./nyd-story.js?v=20261215162543'),
+  acai: () => import('./acai.js?v=20261215163338'),
+  bowl: () => import('./bowl.js?v=20261215163338'),
+  nyd: () => import('./nyd-story.js?v=20261215163338'),
 };
 gate(STORY[document.body.dataset.story]);
 run();

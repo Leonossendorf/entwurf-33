@@ -81,7 +81,7 @@ IMPRESSUM = '''  <section>
 DATENSCHUTZ = '''  <p class="stand">Stand: Dezember 2026</p>
   <section>
     <h2>Das Wichtigste vorab</h2>
-    <p>Auf dieser Website gibt es keine Cookies, kein Tracking und keine Besucherstatistik. Es werden keine Inhalte von anderen Anbietern eingebunden, auch die Schriften liegen auf unserem eigenen Webspace. Personenbezogene Daten fallen nur an, wenn du die Seite aufrufst (technisch nötig, siehe Hosting) oder wenn du uns schreibst.</p>
+    <p>Auf dieser Website gibt es keine Cookies, kein Tracking und keine Besucherstatistik. Es werden keine Inhalte von anderen Anbietern eingebunden, auch die Schriften liegen auf unserem eigenen Webspace. Personenbezogene Daten fallen nur an, wenn du die Seite aufrufst (technisch nötig, siehe Hosting) oder wenn du uns über das Formular oder per E-Mail schreibst.</p>
   </section>
   <section>
     <h2>Verantwortlich</h2>
@@ -96,13 +96,14 @@ DATENSCHUTZ = '''  <p class="stand">Stand: Dezember 2026</p>
   </section>
   <section>
     <h2>Kontaktformular und E-Mail</h2>
-    <p>Das Kontaktformular verschickt selbst nichts. Es setzt deine Angaben in eine E-Mail in deinem eigenen E-Mail-Programm. Erst wenn du diese E-Mail dort absendest, erreichen uns deine Daten. Gleiches gilt, wenn du uns direkt per E-Mail schreibst.</p>
-    <p>Wir verarbeiten deinen Namen, deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dein Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder eine Anfrage dazu geht, sonst unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Wenn du uns über das Kontaktformular schreibst, verarbeiten wir das gewählte Thema, deinen Namen, deine E-Mail-Adresse, deine Nachricht und bei Bewerbungen die Stelle und deine Unterlagen. Die Angaben werden verschlüsselt übertragen und als E-Mail an info@frooters.eu zugestellt, Bewerbungen an bewerbungen@frooters.eu. Auf der Website selbst wird nichts gespeichert.</p>
+    <p>Für die Übermittlung setzen wir als Auftragsverarbeiter (Art. 28 DSGVO) Cloudflare Workers (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA) und Resend (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) ein. Dabei können Daten in die USA übertragen werden. Beide Anbieter sind unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Zum Schutz vor Missbrauch des Formulars wird deine IP-Adresse kurz verarbeitet, aber nicht dauerhaft gespeichert.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder eine Anfrage dazu geht, sonst unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Gleiches gilt, wenn du uns direkt per E-Mail schreibst.</p>
     <p>Unsere Postfächer liegen bei der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur. IONOS verarbeitet die E-Mails in unserem Auftrag (Art. 28 DSGVO). Wir löschen deine Nachricht, wenn dein Anliegen erledigt ist, außer gesetzliche Aufbewahrungspflichten verlangen eine längere Speicherung (zum Beispiel für Geschäftsbriefe nach § 257 HGB und § 147 AO).</p>
   </section>
   <section>
     <h2>Bewerbungen</h2>
-    <p>Bewerbungen schickst du per E-Mail an <a href="mailto:bewerbungen@frooters.eu">bewerbungen@frooters.eu</a>, auf Wunsch über das Kontaktformular. Wir verarbeiten deine Angaben und Unterlagen nur für das Bewerbungsverfahren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO in Verbindung mit § 26 BDSG. Zugriff haben nur die Personen, die über die Bewerbung entscheiden.</p>
+    <p>Bewerbungen schickst du über das Kontaktformular oder per E-Mail an <a href="mailto:bewerbungen@frooters.eu">bewerbungen@frooters.eu</a>. Wir verarbeiten deine Angaben und Unterlagen nur für das Bewerbungsverfahren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO in Verbindung mit § 26 BDSG. Zugriff haben nur die Personen, die über die Bewerbung entscheiden.</p>
     <p>Kommt keine Anstellung zustande, löschen wir deine Unterlagen spätestens sechs Monate nach Abschluss des Verfahrens. So lange brauchen wir sie, um uns gegen mögliche Ansprüche nach dem Allgemeinen Gleichbehandlungsgesetz verteidigen zu können. Wirst du eingestellt, kommen die Unterlagen in die Personalakte.</p>
   </section>
   <section>

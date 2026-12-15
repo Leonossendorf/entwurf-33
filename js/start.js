@@ -1,5 +1,5 @@
 // Startseite: Kopfzeile, Fashion · Food · Fun, Karte, Jobs, Kontaktformular und das Schaufenster oben (Logo wählen, Bild wechselt).
-import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261215162543';
+import { $, $$, clamp, start, run, onTick, scrollToY, lenis } from './common.js?v=20261215163338';
 
 start();
 const hero = document.body.dataset.hero, nav = $('#nav'), top = $('#start');
@@ -39,15 +39,25 @@ const form = $('#form'), thema = $('#fThema'), stelle = $('#fStelle'), note = $(
 const jobFelder = () => { for (const el of $$('.only-job', form)) el.hidden = thema.value !== 'Bewerbung'; };
 thema.addEventListener('change', jobFelder);
 for (const a of $$('a[data-job]')) a.addEventListener('click', () => { thema.value = 'Bewerbung'; stelle.value = a.dataset.job; jobFelder(); });
-form.addEventListener('submit', e => {
+const geladen = Date.now(), senden = $('#fSend'), NOTE = note.innerHTML;
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const d = new FormData(form), bew = thema.value === 'Bewerbung', stelleText = (d.get('stelle') || '').trim();
-  const an = bew ? 'bewerbungen@frooters.eu' : 'info@frooters.eu';
-  const betreff = bew ? 'Bewerbung' + (stelleText ? ': ' + stelleText : '') : thema.value + ' (Website)';
-  const text = d.get('msg') + '\n\n' + d.get('name') + '\n' + d.get('mail');
-  location.href = 'mailto:' + an + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
-  note.textContent = bew ? 'Dein E-Mail-Programm öffnet sich mit der fertigen Bewerbung an ' + an + '. Häng dort deinen Lebenslauf an und tippe auf Senden.'
-                         : 'Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht an ' + an + '. Tippe dort nur noch auf Senden.';
+  const d = new FormData(form);
+  d.append('dauer', String(Date.now() - geladen));
+  d.append('id', crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+  d.append('seite', location.pathname);
+  if (thema.value !== 'Bewerbung') d.delete('unterlagen');
+  senden.disabled = true; note.classList.remove('fehler'); note.textContent = 'Wird gesendet …';
+  try {
+    const r = await fetch('https://genussmanufaktur-kontakt.leon-ossendorf.workers.dev/api/kontakt', { method: 'POST', body: d });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.errors ? Object.values(j.errors).join(' ') : (j.error || 'Der Versand hat leider nicht geklappt. Bitte schreib an info@frooters.eu.'));
+    form.reset(); jobFelder();
+    note.textContent = 'Danke! Deine Nachricht ist angekommen. Wir melden uns so schnell wie möglich.';
+  } catch (err) {
+    note.classList.add('fehler');
+    note.textContent = err.message && !/fetch|network/i.test(err.message) ? err.message : 'Der Versand hat leider nicht geklappt. Bitte schreib an info@frooters.eu oder ruf an: 02553 79205.';
+  } finally { senden.disabled = false; }
 });
 
 // Logo wählen, das große Bild wechselt

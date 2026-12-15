@@ -163,4 +163,7 @@ h2{font-size:clamp(40px,5vw,92px)}
 
 /* Fußzeile schlicht weiß mit feiner Linie */
 .foot{background:#fff;color:#6b6b68;border-top:1px solid #e4e4e1}.foot a{color:var(--ink)}
-
+/* Formular: unsichtbares Feld gegen Spam, Zustand beim Senden */
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .note.fehler{color:#b3261e}
+.form .btn[disabled]{opacity:.6;cursor:wait;transform:none}
